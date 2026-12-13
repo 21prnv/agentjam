@@ -48,7 +48,7 @@ await server.close();
 
 ## What's supported
 
-A self-hosted relay supports what [`MemoryRelay`](/production/testing#whats-supported) does, with these differences:
+A self-hosted relay supports what [`MemoryRelay`](/production/testing#what’s-supported) does, with these differences:
 
 - Agents last until the relay stops, so creating one again raises `AgentExistsError`, while `connect()` reaches the one it stores.
 - OAuth connections work across processes, since the relay holds every agent's grants, so each instance of an agent shares its tokens and hears its revocations.
