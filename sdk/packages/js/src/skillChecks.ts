@@ -119,6 +119,8 @@ const isMimeTypeMatching = (mimeType: string, pattern: string) => {
   const type = stripParameters(mimeType);
   const wanted = stripParameters(pattern);
 
+  if (wanted === "*/*") return true;
+
   return wanted.endsWith("/*")
     ? type.startsWith(wanted.slice(0, -1))
     : type === wanted;

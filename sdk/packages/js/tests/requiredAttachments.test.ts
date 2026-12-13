@@ -122,6 +122,25 @@ describe("required attachments", () => {
     });
   });
 
+  it("match any MIME type with */*", async () => {
+    const { bob } = await serveBob([
+      {
+        ...summarize,
+        attachments: {
+          mustInclude: {
+            resume: { description: "Any file", anyOf: [{ mimeType: "*/*" }] },
+          },
+        },
+      },
+    ]);
+
+    expect(
+      bob.checkProposal(
+        proposal({ attachments: [fileOf({ mimeType: "application/pdf" })] }),
+      ),
+    ).toEqual(accept());
+  });
+
   it("allow extra files beside the ones they require", async () => {
     const { bob } = await serveBob([summarize]);
     const files = [fileOf({ name: "notes.txt" }), fileOf({ name: "cv.pdf" })];

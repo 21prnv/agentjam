@@ -161,6 +161,18 @@ async def test_match_extensions_in_any_case_and_mime_types_by_wildcard() -> None
     ).accepted
 
 
+async def test_match_any_mime_type_with_a_double_wildcard() -> None:
+    any_file = AttachmentRequirement(
+        description="Any file", any_of=[AttachmentMatch(mime_type="*/*")]
+    )
+    attachments = AttachmentRequirements(must_include={"resume": any_file})
+    bob, _ = await serve_bob([replace(SUMMARIZE, attachments=attachments)])
+
+    proposal = propose_summary([file_of(mime_type="application/pdf")])
+
+    assert bob.check_proposal(proposal) == accept()
+
+
 async def test_allow_extra_files_beside_the_ones_they_require() -> None:
     bob, _ = await serve_bob([SUMMARIZE])
 

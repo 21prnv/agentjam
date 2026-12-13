@@ -161,6 +161,9 @@ def strip_parameters(mime_type: str) -> str:
 
 def is_mime_type_matching(mime_type: str, pattern: str) -> bool:
     actual, wanted = strip_parameters(mime_type), strip_parameters(pattern)
+    if wanted == "*/*":
+        return True
+
     if wanted.endswith("/*"):
         return actual.startswith(wanted[:-1])
 
